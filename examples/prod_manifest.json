@@ -1,0 +1,58 @@
+{
+  "nodes": {
+    "model.shop.fct_orders": {
+      "unique_id": "model.shop.fct_orders",
+      "name": "fct_orders",
+      "resource_type": "model",
+      "config": {
+        "materialized": "incremental",
+        "meta": {
+          "diffwarden": {
+            "cadence": "hourly"
+          }
+        }
+      },
+      "compiled_code": "SELECT order_id, net_usd, channel FROM raw.orders WHERE dt >= CURRENT_DATE() - 1",
+      "columns": {
+        "order_id": {},
+        "net_usd": {},
+        "channel": {}
+      },
+      "depends_on": {
+        "nodes": []
+      }
+    },
+    "model.shop.mart_rev": {
+      "unique_id": "model.shop.mart_rev",
+      "name": "mart_rev",
+      "resource_type": "model",
+      "config": {
+        "materialized": "table"
+      },
+      "compiled_code": "SELECT channel, SUM(net_usd) AS rev FROM analytics.fct_orders GROUP BY 1",
+      "columns": {
+        "channel": {},
+        "rev": {}
+      },
+      "depends_on": {
+        "nodes": [
+          "model.shop.fct_orders"
+        ]
+      }
+    }
+  },
+  "exposures": {
+    "exposure.shop.exec_revenue_looker": {
+      "name": "Executive Revenue Dashboard",
+      "type": "dashboard",
+      "owner": {
+        "name": "Finance Ops"
+      },
+      "depends_on": {
+        "nodes": [
+          "model.shop.mart_rev"
+        ]
+      }
+    }
+  }
+}

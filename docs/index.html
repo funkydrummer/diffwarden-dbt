@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DiffWarden for dbt — Stop BigQuery Scan &amp; Cost Regressions Before Merge</title>
+<style>
+  :root{--bg:#0b1020;--card:#131b30;--border:#24304d;--text:#e5e7eb;--muted:#9ca3af;--accent:#38bdf8;--red:#f87171;--green:#34d399}
+  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+  .wrap{max-width:980px;margin:0 auto;padding:48px 20px}
+  .pill{display:inline-block;padding:4px 12px;border-radius:999px;background:#1e293b;color:var(--accent);font-size:12px;font-weight:600;border:1px solid #334155}
+  h1{font-size:40px;line-height:1.15;margin:16px 0 12px;letter-spacing:-0.02em}
+  .lead{font-size:18px;color:var(--muted);max-width:740px;margin:0 0 28px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:40px}
+  .btn{padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;font-size:15px}
+  .btn-primary{background:var(--accent);color:#06121f} .btn-sec{border:1px solid var(--border);color:var(--text)}
+  .pr-box{background:#0f172a;border:1px solid var(--border);border-radius:14px;padding:22px;margin-bottom:44px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}
+  .badge-block{background:#450a0a;color:var(--red);padding:3px 10px;border-radius:6px;font-weight:700}
+  table{width:100%;border-collapse:collapse;margin-top:14px} th,td{border-bottom:1px solid #1e293b;padding:8px 6px;text-align:left}
+  th{color:var(--muted);font-weight:600} .red{color:var(--red);font-weight:700} .green{color:var(--green)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-bottom:44px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px}
+  .price{font-size:32px;font-weight:800;margin:8px 0} .price span{font-size:14px;font-weight:400;color:var(--muted)}
+  ul{padding-left:18px;color:var(--muted);margin:12px 0 0} li{margin:6px 0}
+  .foot{font-size:12px;color:var(--muted);border-top:1px solid var(--border);padding-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="pill">BigQuery-First · dbt Core GitHub Action · Zero Data Leaves Your CI</span>
+  <h1>Catch the +$1,650/mo BigQuery regression <em>before</em> the PR merges.</h1>
+  <p class="lead">Static dry-run byte counts miss schedule cadence and downstream dashboards. DiffWarden compares your PR against prod, multiplies by explicit run cadence (e.g., hourly × 720) on On-Demand or reports pure GB/TB deltas on Editions, flags accidental <code>incremental → table</code> regressions, and warns before dropped columns break Looker/Tableau exposures.</p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="https://buy.stripe.com/5kQaEX3n57NjfVX8uu8k800">Reserve Founding Pro Slot ($49 refundable deposit — locks $49/mo)</a>
+    <a class="btn btn-sec" href="https://github.com/funkydrummer/diffwarden-dbt">Install Free MIT GitHub Action (Warn-Only Default)</a>
+  </div>
+
+  <div class="pr-box" id="pr-preview">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <strong>Example PR Output (Reproducible via <code>examples/</code> Demo) — On-Demand Mode</strong>
+      <span class="badge-block">WARN / OPTIONAL BLOCK</span>
+    </div>
+    <div>Projected Monthly Delta (explicit <code>cadence: hourly</code>): <span class="red">+$1,652.34/mo</span> (+376.00 GB/run @ $6.25/TiB) · Changed Models: <b>1</b> · Impacted BI Exposures: <b>1</b></div>
+    <div style="font-size:11px;color:#9ca3af;margin-top:4px">Running BigQuery Editions / slot pricing? Switch <code>pricing-model: editions</code> to report exact GB/TB scan deltas with zero fabricated USD.</div>
+    <table>
+      <thead><tr><th>Model</th><th>Materialization</th><th>Schedule</th><th>Prod Scan</th><th>PR Scan</th><th>Monthly Delta</th></tr></thead>
+      <tbody>
+        <tr><td>fct_orders</td><td>incremental → <span class="red">table</span></td><td>hourly (720/mo)</td><td>4.00 GB</td><td>380.00 GB</td><td class="red">+$1,652.34/mo</td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top:12px;color:#fca5a5">
+      • <b>ALERT:</b> Projected monthly cost delta (+$1,652.34/mo) exceeds threshold ($500.00/mo)<br>
+      • <b>ALERT:</b> Dropped column <code>channel</code> breaks <b>Executive Revenue Dashboard</b> (Owner: Finance Ops)
+    </div>
+  </div>
+
+  <h2 id="pricing">Simple, Self-Serve Pricing (No Sales Calls, No Hosted Warehouse Data)</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="pill">Open Source (MIT)</div>
+      <div class="price">$0<span>/mo forever</span></div>
+      <ul>
+        <li>MIT GitHub Action (BigQuery dry-run)</li>
+        <li>On-Demand monthly delta &amp; Editions scan delta</li>
+        <li>Materialization &amp; BI exposure warnings</li>
+        <li>100% local in your CI runner</li>
+      </ul>
+    </div>
+    <div class="card" style="border-color:var(--accent)">
+      <div class="pill">Pro — Founding Offer</div>
+      <div class="price">$99<span>/mo per dbt project</span></div>
+      <ul>
+        <li>Merge-blocking policy thresholds per folder</li>
+        <li>Breaking column &amp; BI exposure CI gates</li>
+        <li>Slim CI row-count &amp; schema diffing</li>
+        <li><code>INFORMATION_SCHEMA.JOBS</code> calibration</li>
+        <li><b>Founding lock: $49/mo for 12 mo</b> ($49 one-time refundable deposit credited to Month 1; target ship within 30 days, cancel anytime) — <a href="https://buy.stripe.com/5kQaEX3n57NjfVX8uu8k800" style="color:var(--accent)">Reserve slot →</a></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="pill">Team</div>
+      <div class="price">$149<span>/mo unlimited repos</span></div>
+      <ul>
+        <li>Everything in Pro across all dbt repos</li>
+        <li>Weekly Slack cost-regression digests</li>
+        <li>Custom policy-as-code rules per folder</li>
+        <li>Early access: Snowflake estimator beta</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot">Built by Novumbra / Jason Coppola · <a href="https://github.com/funkydrummer/diffwarden-dbt" style="color:var(--accent)">MIT Source on GitHub</a> · Stripe self-serve checkout · Async GitHub &amp; email support · Zero warehouse credentials or customer data uploaded.</div>
+</div>
+</body>
+</html>

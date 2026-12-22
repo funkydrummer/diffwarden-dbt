@@ -1,0 +1,51 @@
+name: "DiffWarden for dbt (BigQuery Scan & Exposure Guardrail)"
+description: "Post BigQuery dry-run scan/cost deltas (on-demand or Editions), materialization regressions, and downstream BI exposure blast radius on every dbt PR. Warn-only by default."
+# Minimal GCP IAM roles required for the CI service account:
+#   - roles/bigquery.jobUser (to execute $0 dryRun jobs)
+#   - roles/bigquery.metadataViewer (to read table schemas/partitions)
+inputs:
+  pr-manifest:
+    description: "Path to PR target/manifest.json (compile with --defer --state prod_target for PR-only models)"
+    required: true
+    default: "target/manifest.json"
+  prod-manifest:
+    description: "Path to production manifest.json for baseline delta"
+    required: false
+    default: ""
+  bq-project:
+    description: "GCP BigQuery project ID"
+    required: true
+  pricing-model:
+    description: "BigQuery billing model: on_demand (USD/TiB) or editions (bytes only, no fabricated USD)"
+    required: false
+    default: "on_demand"
+  max-monthly-delta-usd:
+    description: "Alert/gate threshold (on-demand mode, models with explicit meta.diffwarden.cadence)"
+    required: false
+    default: "500"
+  fail-on-breach:
+    description: "Set 'true' to fail CI (exit 2) on threshold breach; default 'false' is warn-only (exit 0)"
+    required: false
+    default: "false"
+runs:
+  using: "composite"
+  steps:
+    - name: Run DiffWarden BigQuery dry-run analysis
+      shell: bash
+      run: |
+        ACCESS_TOKEN="$(gcloud auth print-access-token)"
+        EXTRA_ARGS=""
+        if [ -n "${{ inputs.prod-manifest }}" ]; then
+          EXTRA_ARGS="$EXTRA_ARGS --prod-manifest ${{ inputs.prod-manifest }}"
+        fi
+        if [ "${{ inputs.fail-on-breach }}" = "true" ]; then
+          EXTRA_ARGS="$EXTRA_ARGS --fail-on-breach"
+        fi
+        python3 "${{ github.action_path }}/diffwarden.py" \
+          --pr-manifest "${{ inputs.pr-manifest }}" \
+          --bq-project "${{ inputs.bq-project }}" \
+          --bq-token "$ACCESS_TOKEN" \
+          --pricing-model "${{ inputs.pricing-model }}" \
+          --max-monthly-delta-usd "${{ inputs.max-monthly-delta-usd }}" \
+          $EXTRA_ARGS \
+          --out-markdown diffwarden-pr-comment.md
