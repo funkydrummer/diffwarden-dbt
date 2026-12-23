@@ -1,0 +1,8 @@
+{
+  "_about": "Recorded BigQuery dryRun totalBytesProcessed for fct_orders (prod = main@HEAD, pr = PR #482). Replace with --bq-project/--bq-token to dry-run live.",
+  "model.jaffle_shop.fct_orders": {
+    "prod_bytes": 17931239014,
+    "pr_bytes": 1981375787827,
+    "_note": "prod: 5 cols x 90 partitions of stg_orders + 90 days of stg_payments. pr: SELECT * across all ~1,095 partitions of 1.80 TiB stg_orders + same stg_payments scan."
+  }
+}

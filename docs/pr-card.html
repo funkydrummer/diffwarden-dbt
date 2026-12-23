@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200">
+<title>DiffWarden for dbt — PR comment card (1200×675)</title>
+<!--
+  Social screenshot card. Open in a browser at 100% zoom and capture the 1200×675 #card element:
+    Chrome DevTools → Cmd+Shift+P → "Capture node screenshot" on #card   (or "Capture screenshot" with viewport 1200×675)
+  Every number below is the real stdout of:
+    python3 diffwarden.py --prod-manifest examples/jaffle_shop_bq/before_manifest.json \
+      --pr-manifest examples/jaffle_shop_bq/after_manifest.json \
+      --dryrun-fixture examples/jaffle_shop_bq/dryrun_fixture.json --max-monthly-delta-usd 500 \
+      --schedules examples/jaffle_shop_bq/schedules_hourly.json --fail-on-breach        (exit 2)
+-->
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#010409}
+  body{display:flex;justify-content:center;align-items:flex-start;min-height:100vh}
+  #card{width:1200px;height:675px;overflow:hidden;position:relative;
+    background:radial-gradient(1200px 500px at 100% -10%,rgba(56,189,248,.16),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(99,102,241,.14),transparent 60%),#0b1020;
+    font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif;color:#e6edf3;
+    padding:30px 40px;display:flex;flex-direction:column;gap:16px;-webkit-font-smoothing:antialiased}
+  code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  /* PR header */
+  .pr{display:flex;align-items:center;gap:12px}
+  .state{display:inline-flex;align-items:center;gap:6px;background:#238636;color:#fff;font-weight:600;font-size:14px;padding:5px 12px;border-radius:999px}
+  .pr-title{font-size:22px;font-weight:600;letter-spacing:-.01em}
+  .pr-title .num{color:#8b949e;font-weight:400}
+  .pr-sub{color:#8b949e;font-size:13px;margin-top:2px}
+  .pr-sub code{background:rgba(56,139,253,.15);color:#79c0ff;padding:1px 6px;border-radius:6px;font-size:12px}
+  /* comment */
+  .cm{flex:1;display:flex;flex-direction:column;background:#0d1117;border:1px solid #30363d;border-radius:10px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45)}
+  .cm-head{display:flex;align-items:center;gap:9px;background:#161b22;border-bottom:1px solid #30363d;padding:9px 16px;font-size:13px;color:#8b949e}
+  .ava{width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,#38bdf8,#6366f1);display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}
+  .cm-head b{color:#e6edf3} .botl{border:1px solid #30363d;border-radius:999px;padding:0 7px;font-size:11px;font-weight:600}
+  .cm-body{padding:14px 20px 12px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .h2{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:700;border-bottom:1px solid #21262d;padding-bottom:10px}
+  .badge{background:#490202;color:#ff7b72;border:1px solid #8e1519;font-size:14px;font-weight:800;letter-spacing:.06em;padding:3px 11px;border-radius:6px}
+  .row{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px}
+  .kpi{background:#11161d;border:1px solid #30363d;border-radius:8px;padding:10px 14px}
+  .kpi .k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#8b949e;font-weight:700}
+  .kpi .v{font-size:30px;font-weight:800;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .kpi .n{font-size:12.5px;color:#8b949e}
+  .red{color:#ff7b72} .amber{color:#f2cc60}
+  .cols{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;flex:1}
+  .sec{font-size:13px;font-weight:700;color:#8b949e;text-transform:uppercase;letter-spacing:.05em;margin-bottom:7px}
+  .flags{display:flex;flex-direction:column;gap:6px}
+  .flag{display:flex;gap:9px;align-items:baseline;font-size:14px;background:#11161d;border:1px solid #30363d;border-left:3px solid #f85149;border-radius:6px;padding:6px 10px}
+  .flag.warn{border-left-color:#d29922}
+  .flag b{white-space:nowrap} .flag span{color:#adbac7}
+  .flag code,.alert code{background:rgba(110,118,129,.35);padding:0 5px;border-radius:5px;font-size:12.5px;color:#e6edf3}
+  .alerts{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+  .alert{font-size:13.5px;color:#ffa198;background:rgba(248,81,73,.08);border:1px solid rgba(248,81,73,.35);border-radius:6px;padding:6px 10px}
+  .exp{background:#11161d;border:1px solid #30363d;border-radius:8px;padding:9px 12px;font-size:14px}
+  .exp .nm{font-weight:700} .exp .meta{color:#8b949e;font-size:12.5px}
+  .check{display:flex;align-items:center;gap:10px;border-top:1px solid #30363d;background:#0d1117;padding:9px 16px;font-size:13px;color:#8b949e}
+  .x{width:18px;height:18px;border-radius:50%;background:#f85149;color:#0d1117;display:grid;place-items:center;font-weight:900;font-size:11px}
+  .check b{color:#e6edf3} .check .sp{flex:1}
+  .foot{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#8b949e}
+  .brand{display:flex;align-items:center;gap:9px;color:#e6edf3;font-weight:700;font-size:15px}
+  .brand .ava{width:22px;height:22px;font-size:12px}
+  .foot .mono{color:#7dd3fc}
+</style>
+</head>
+<body>
+<div id="card">
+  <div>
+    <div class="pr">
+      <span class="state">● Open</span>
+      <div class="pr-title">fct_orders: let analysts self-serve order attributes <span class="num">#482</span></div>
+    </div>
+    <div class="pr-sub">jaffle_shop (dbt Core · BigQuery) · wants to merge <code>feat/fct-orders-select-star</code> into <code>main</code> · 1 model changed</div>
+  </div>
+
+  <div class="cm">
+    <div class="cm-head"><span class="ava">D</span><b>diffwarden</b><span class="botl">bot</span> commented just now</div>
+    <div class="cm-body">
+      <div class="h2">DiffWarden for dbt — Pre-Merge Guardrail <span class="badge">BLOCKED</span></div>
+
+      <div class="row">
+        <div class="kpi"><div class="k">Projected monthly delta (On-Demand)</div><div class="v red">+$8,035.85/mo</div><div class="n"><code class="mono">1.79 TB</code>/run @ $6.25/TiB × <code class="mono">hourly</code> (720/mo)</div></div>
+        <div class="kpi"><div class="k">Bytes scanned per run</div><div class="v amber">16.70 GB → 1.80 TB</div><div class="n">SCAN SPIKE: 110.5x vs prod</div></div>
+        <div class="kpi"><div class="k">BI exposures in blast radius</div><div class="v red">1 dashboard</div><div class="n">exec_revenue_dashboard (Looker)</div></div>
+      </div>
+
+      <div class="cols">
+        <div>
+          <div class="sec">Regression flags · <code class="mono" style="text-transform:none">fct_orders</code></div>
+          <div class="flags">
+            <div class="flag"><b>PARTITION FILTER REMOVED</b><span>prod prunes on <code>order_date</code>, PR does not (full-partition scan)</span></div>
+            <div class="flag"><b>SELECT * INTRODUCED</b><span>2 new wildcard projections (BigQuery bills every column read)</span></div>
+            <div class="flag"><b>BREAKING COLUMN DROP</b><span><code>net_revenue_usd</code> impacting 1 BI exposure</span></div>
+            <div class="flag warn"><b>SCAN SPIKE</b><span>110.5x bytes scanned vs prod</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="sec">Guardrail findings</div>
+          <div class="alerts">
+            <div class="alert"><b>ALERT:</b> Projected monthly cost delta (+$8,035.85/mo) exceeds threshold ($500.00/mo)</div>
+            <div class="alert"><b>ALERT:</b> Model <code>fct_orders</code> drops columns ['net_revenue_usd'] upstream of 1 BI exposure(s)</div>
+          </div>
+          <div class="exp"><div class="nm">exec_revenue_dashboard <span class="meta">· <code class="mono">dashboard</code></span></div><div class="meta">Owner: Finance Analytics</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="check"><span class="x">✕</span><b>DiffWarden / guardrail</b> — Failing: exit 2 (<code class="mono">--fail-on-breach</code>)<span class="sp"></span>Runs in your CI · zero warehouse data uploaded</div>
+  </div>
+
+  <div class="foot">
+    <span class="brand"><span class="ava">D</span>DiffWarden for dbt · BigQuery-first PR guardrail · MIT</span>
+    <span>Reproduce: <span class="mono">github.com/funkydrummer/diffwarden-dbt</span> → <span class="mono">examples/jaffle_shop_bq</span></span>
+  </div>
+</div>
+</body>
+</html>

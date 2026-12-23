@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -132,6 +133,67 @@ def _resolve_explicit_schedule(node: Dict[str, Any], schedule_overrides: Dict[st
         return None, None
 
 
+_SQL_COMMENT_RE = re.compile(r"--[^\n]*|/\*.*?\*/", re.DOTALL)
+_SELECT_STAR_RE = re.compile(r"\bselect\s+(?:distinct\s+)?(?:[\w`\"]+\.)?\*", re.IGNORECASE)
+_ALWAYS_PARTITION_PSEUDO_COLUMNS = ("_partitiontime", "_partitiondate")
+
+
+def _strip_sql_comments(sql: str) -> str:
+    return _SQL_COMMENT_RE.sub(" ", sql or "")
+
+
+def _count_select_star(sql: str) -> int:
+    """Count wildcard projections (`SELECT *`, `SELECT t.*`, `SELECT * EXCEPT(...)`); ignores COUNT(*)."""
+    return len(_SELECT_STAR_RE.findall(_strip_sql_comments(sql)))
+
+
+def _partition_fields(node: Optional[Dict[str, Any]], nodes: Dict[str, Dict[str, Any]]) -> Set[str]:
+    """BigQuery partition columns declared on the model itself or its direct dbt parents (`config.partition_by.field`)."""
+    fields: Set[str] = set(_ALWAYS_PARTITION_PSEUDO_COLUMNS)
+    if not node:
+        return fields
+    candidates = [node] + [nodes.get(d) or {} for d in ((node.get("depends_on") or {}).get("nodes") or [])]
+    for cand in candidates:
+        pb = (cand.get("config") or {}).get("partition_by")
+        if isinstance(pb, dict) and pb.get("field"):
+            fields.add(str(pb["field"]).lower())
+    return fields
+
+
+def _filtered_partition_fields(sql: str, fields: Set[str]) -> Set[str]:
+    """Return partition fields that appear in a comparison predicate (>=, <, =, BETWEEN, IN) in `sql`."""
+    clean = _strip_sql_comments(sql)
+    hits: Set[str] = set()
+    for f in fields:
+        pattern = rf"\b{re.escape(f)}`?\)?\s*(?:>=|<=|<>|!=|=(?!=)|>|<|\bbetween\b|\bin\b)"
+        if re.search(pattern, clean, re.IGNORECASE):
+            hits.add(f)
+    return hits
+
+
+def _static_sql_regressions(
+    pr_node: Dict[str, Any],
+    prod_node: Optional[Dict[str, Any]],
+    pr_sql: str,
+    prod_sql: str,
+    pr_nodes: Dict[str, Dict[str, Any]],
+    prod_nodes: Dict[str, Dict[str, Any]],
+) -> List[str]:
+    """Stdlib-only SQL lint that explains *why* bytes spiked (complements, never replaces, the dryRun bytes)."""
+    found: List[str] = []
+    if prod_node:
+        fields = _partition_fields(pr_node, pr_nodes) | _partition_fields(prod_node, prod_nodes)
+        dropped = sorted(_filtered_partition_fields(prod_sql, fields) - _filtered_partition_fields(pr_sql, fields))
+        if dropped:
+            found.append(
+                f"PARTITION FILTER REMOVED: prod SQL prunes on `{'`, `'.join(dropped)}` but PR SQL does not (full-partition scan)"
+            )
+    new_stars = _count_select_star(pr_sql) - _count_select_star(prod_sql)
+    if new_stars > 0:
+        found.append(f"SELECT * INTRODUCED: {new_stars} new wildcard projection(s) (BigQuery bills every column read)")
+    return found
+
+
 def _build_downstream_graph(manifest: Dict[str, Any]) -> Tuple[Dict[str, Set[str]], Dict[str, Dict[str, Any]]]:
     children: Dict[str, Set[str]] = defaultdict(set)
     exposures = manifest.get("exposures") or {}
@@ -234,6 +296,7 @@ def analyze_pr(
             regressions.append("MATERIALIZATION REGRESSION: incremental -> table (full-table scan every run)")
         if dry_status == "ok" and prod_b > 0 and pr_b >= prod_b * 2 and (pr_b - prod_b) >= 10 * (1024 ** 3):
             regressions.append(f"SCAN SPIKE: {pr_b / prod_b:.1f}x bytes scanned vs prod")
+        regressions.extend(_static_sql_regressions(pr_node, prod_node, pr_sql, prod_sql, pr_nodes, prod_nodes))
         exp_hits = _downstream_exposures(uid, children, exposures)
         if removed_cols and exp_hits:
             regressions.append(f"BREAKING COLUMN DROP ({', '.join(removed_cols)}) impacting {len(exp_hits)} BI exposure(s)")

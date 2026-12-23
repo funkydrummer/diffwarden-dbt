@@ -23,6 +23,57 @@
   .price{font-size:32px;font-weight:800;margin:8px 0} .price span{font-size:14px;font-weight:400;color:var(--muted)}
   ul{padding-left:18px;color:var(--muted);margin:12px 0 0} li{margin:6px 0}
   .foot{font-size:12px;color:var(--muted);border-top:1px solid var(--border);padding-top:20px}
+  /* ---- Interactive PR Comment & Pricing Model Simulator ---- */
+  .sim{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px;margin-bottom:44px}
+  .sim h2{margin:0 0 6px} .sim .sub{color:var(--muted);margin:0 0 18px;font-size:14px}
+  .sim code,.diff code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em}
+  .ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-bottom:18px}
+  .ctrl-label{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin-bottom:6px}
+  .seg{display:flex;background:#0b1222;border:1px solid var(--border);border-radius:10px;padding:3px;gap:3px}
+  .seg button{flex:1;background:transparent;border:0;color:var(--muted);padding:9px 8px;border-radius:7px;font:600 13px/1.2 inherit;font-family:inherit;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--accent);color:#06121f}
+  .seg button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px}
+  .kpi{background:#0b1222;border:1px solid var(--border);border-radius:10px;padding:12px 14px}
+  .kpi .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+  .kpi .v{font-size:22px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+  .kpi .n{font-size:12px;color:var(--muted)}
+  .v.red{color:var(--red)} .v.amber{color:#fbbf24} .v.green{color:var(--green)}
+  .cmd{display:flex;gap:8px;align-items:stretch;margin-bottom:16px}
+  .cmd pre{flex:1;margin:0;background:#050912;border:1px solid var(--border);border-radius:10px;padding:10px 12px;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:#cbd5e1;white-space:pre-wrap;word-break:break-all}
+  .cmd pre::before{content:"$ ";color:var(--green)}
+  .mini{background:#1e293b;border:1px solid #334155;color:var(--text);border-radius:8px;padding:6px 12px;font:600 12px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+  .mini:hover{border-color:var(--accent)}
+  .note{border:1px solid #334155;background:#0f1a2e;border-radius:10px;padding:12px 14px;font-size:13px;color:#cbd5e1;margin-bottom:16px}
+  .note b{color:var(--text)} .note input{width:92px;background:#050912;border:1px solid var(--border);color:var(--text);border-radius:6px;padding:5px 7px;font:13px ui-monospace,Menlo,monospace}
+  .note .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:8px}
+  .tabs{display:flex;gap:6px;align-items:center;margin-bottom:-1px}
+  .tabs button{background:transparent;border:1px solid transparent;border-bottom:0;color:var(--muted);padding:7px 14px;border-radius:8px 8px 0 0;font:600 13px inherit;font-family:inherit;cursor:pointer}
+  .tabs button[aria-selected="true"]{background:#0d1117;border-color:#30363d;color:#e6edf3}
+  .tabs .spacer{flex:1}
+  /* GitHub (dark) PR comment chrome */
+  .gh{background:#0d1117;border:1px solid #30363d;border-radius:0 8px 8px 8px;color:#e6edf3;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif}
+  .gh-head{display:flex;align-items:center;gap:8px;background:#161b22;border-bottom:1px solid #30363d;padding:8px 14px;border-radius:0 8px 0 0;font-size:13px;color:#8b949e}
+  .gh-ava{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#38bdf8,#6366f1);display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px}
+  .gh-head b{color:#e6edf3} .gh-bot{border:1px solid #30363d;border-radius:999px;padding:0 7px;font-size:11px;font-weight:600}
+  .gh-body{padding:4px 18px 16px;overflow-x:auto}
+  .gh-body h2{font-size:1.35em;border-bottom:1px solid #21262d;padding-bottom:.3em;margin:16px 0 12px}
+  .gh-body h3{font-size:1.1em;margin:18px 0 8px}
+  .gh-body p{margin:0 0 12px} .gh-body ul{color:#e6edf3;margin:0 0 12px;padding-left:2em} .gh-body li{margin:3px 0}
+  .gh-body code{background:rgba(110,118,129,.4);border-radius:6px;padding:.15em .4em;font:85% ui-monospace,SFMono-Regular,Menlo,monospace}
+  .gh-body table{border-collapse:collapse;margin:0 0 14px;width:auto;font-size:13px;display:block;overflow-x:auto}
+  .gh-body th,.gh-body td{border:1px solid #30363d;padding:6px 12px;color:#e6edf3;vertical-align:top}
+  .gh-body th{font-weight:600;background:#161b22} .gh-body tr:nth-child(2n) td{background:#11161d}
+  .gh-body td.r,.gh-body th.r{text-align:right;white-space:nowrap}
+  .gh-body em{color:#8b949e}
+  .gh-check{display:flex;align-items:center;gap:10px;border-top:1px solid #30363d;padding:10px 14px;font-size:13px;color:#8b949e}
+  .dot{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:900;color:#0d1117}
+  .dot.ok{background:#3fb950} .dot.bad{background:#f85149}
+  .raw{display:none;margin:0;background:#0d1117;border:1px solid #30363d;border-radius:0 8px 8px 8px;padding:14px 16px;font:12px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:#c9d1d9;white-space:pre-wrap;word-break:break-word;max-height:520px;overflow:auto}
+  .diff{margin-top:18px;background:#050912;border:1px solid var(--border);border-radius:10px;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto}
+  .diff summary{cursor:pointer;padding:10px 14px;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif;font-weight:600;font-size:13px}
+  .diff pre{margin:0;padding:0 0 10px} .diff span{display:block;padding:0 14px;white-space:pre}
+  .diff .del{background:rgba(248,81,73,.13);color:#ffa198} .diff .add{background:rgba(63,185,80,.13);color:#7ee787} .diff .ctx{color:#8b949e}
 </style>
 </head>
 <body>
@@ -33,6 +84,7 @@
   <div class="cta-row">
     <a class="btn btn-primary" href="https://buy.stripe.com/5kQaEX3n57NjfVX8uu8k800">Reserve Founding Pro Slot ($49 refundable deposit — locks $49/mo)</a>
     <a class="btn btn-sec" href="https://github.com/funkydrummer/diffwarden-dbt">Install Free MIT GitHub Action (Warn-Only Default)</a>
+    <a class="btn btn-sec" href="#simulator">Try the PR Comment Simulator ↓</a>
   </div>
 
   <div class="pr-box" id="pr-preview">
@@ -53,6 +105,73 @@
       • <b>ALERT:</b> Dropped column <code>channel</code> breaks <b>Executive Revenue Dashboard</b> (Owner: Finance Ops)
     </div>
   </div>
+
+  <section class="sim" id="simulator" aria-labelledby="sim-title">
+    <span class="pill">Interactive · Reproducible · Real CLI Output</span>
+    <h2 id="sim-title" style="margin-top:12px">Interactive PR Comment &amp; Pricing Model Simulator</h2>
+    <p class="sub">A realistic PR on <code>fct_orders</code> in <code>examples/jaffle_shop_bq/</code>. It (a) removes the <code>order_date</code> partition filter on a 1.80 TiB table, (b) adds <code>SELECT *</code> on a wide staging table, and (c) renames a column that the <b>exec_revenue_dashboard</b> Looker exposure reads. Every comment below is the <b>byte-for-byte stdout</b> of the command shown. Clone the repo and run it yourself.</p>
+
+    <div class="ctrls">
+      <div>
+        <div class="ctrl-label" id="lbl-pricing">BigQuery billing model</div>
+        <div class="seg" role="group" aria-labelledby="lbl-pricing" data-key="pricing">
+          <button type="button" data-val="on_demand" aria-pressed="true">On-Demand ($6.25/TiB)</button>
+          <button type="button" data-val="editions" aria-pressed="false">Editions (Slot-Hours)</button>
+        </div>
+      </div>
+      <div>
+        <div class="ctrl-label" id="lbl-cadence">fct_orders run cadence</div>
+        <div class="seg" role="group" aria-labelledby="lbl-cadence" data-key="cadence">
+          <button type="button" data-val="daily" aria-pressed="true">Daily (30/mo)</button>
+          <button type="button" data-val="hourly" aria-pressed="false">Hourly (720/mo)</button>
+        </div>
+      </div>
+      <div>
+        <div class="ctrl-label" id="lbl-mode">CI gate mode</div>
+        <div class="seg" role="group" aria-labelledby="lbl-mode" data-key="mode">
+          <button type="button" data-val="warn" aria-pressed="true">Warn-only (exit 0)</button>
+          <button type="button" data-val="block" aria-pressed="false">--fail-on-breach</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpis" aria-live="polite">
+      <div class="kpi"><div class="k" id="kpi-cost-k">Projected monthly delta</div><div class="v red" id="kpi-cost">—</div><div class="n" id="kpi-cost-n"></div></div>
+      <div class="kpi"><div class="k">Per-run scan delta</div><div class="v amber" id="kpi-bytes">—</div><div class="n">16.70 GB → 1.80 TB (110.5×)</div></div>
+      <div class="kpi"><div class="k">Guardrail alerts</div><div class="v red" id="kpi-alerts">—</div><div class="n">+ 4 regression flags on <code>fct_orders</code></div></div>
+      <div class="kpi"><div class="k">CI result</div><div class="v" id="kpi-exit">—</div><div class="n" id="kpi-exit-n"></div></div>
+    </div>
+
+    <div class="cmd"><pre id="sim-cmd"></pre><button type="button" class="mini" id="copy-cmd">Copy command</button></div>
+
+    <div class="note" id="editions-note" hidden>
+      <b>Why no dollars in Editions mode?</b> BigQuery Editions bills <b>slot-hours</b>, not bytes scanned. Slot usage depends on your reservation, baseline, and autoscaler, so DiffWarden reports the exact per-run <b>scan delta</b> and never invents a USD figure.
+      Want a rough number for yourself? Enter your own ratio from <code>INFORMATION_SCHEMA.JOBS</code> (your calibration only; it never appears in the PR comment):
+      <div class="row">
+        <label>slot-hours per TiB scanned <input id="sh-per-tib" type="number" min="0" step="any" placeholder="e.g. from JOBS"></label>
+        <label>$ per slot-hour <input id="usd-per-sh" type="number" min="0" step="any" placeholder="your rate"></label>
+        <span id="sh-out" style="color:var(--muted)">→ enter both values</span>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" aria-selected="true" id="tab-rendered">Rendered (GitHub)</button>
+      <button type="button" role="tab" aria-selected="false" id="tab-raw">Raw Markdown</button>
+      <span class="spacer"></span>
+      <button type="button" class="mini" id="copy-md">Copy markdown</button>
+    </div>
+    <div class="gh" id="gh-card">
+      <div class="gh-head"><span class="gh-ava">D</span><b>diffwarden</b><span class="gh-bot">bot</span> commented on <b>#482 fct_orders: let analysts self-serve order attributes</b></div>
+      <div class="gh-body" id="gh-body"></div>
+      <div class="gh-check"><span class="dot" id="check-dot"></span><span id="check-text"></span></div>
+    </div>
+    <pre class="raw" id="raw-md"></pre>
+
+    <details class="diff">
+      <summary>View the PR diff: <code>models/marts/fct_orders.sql</code> + <code>schema.yml</code></summary>
+<pre><span class="ctx"> with orders as (</span><span class="del">-    select</span><span class="del">-        order_id,</span><span class="del">-        customer_id,</span><span class="del">-        order_date,</span><span class="del">-        status,</span><span class="del">-        order_total_usd</span><span class="add">+    -- PR #482: pull every field so analysts can self-serve new attributes</span><span class="add">+    select *</span><span class="ctx">     from {{ ref('stg_orders') }}          -- 1.80 TiB, partitioned by order_date</span><span class="del">-    where order_date >= date_sub(current_date(), interval 90 day)</span><span class="ctx"> ),</span><span class="ctx"> ...</span><span class="ctx"> select</span><span class="del">-    orders.order_id,</span><span class="del">-    orders.customer_id,</span><span class="del">-    orders.order_date,</span><span class="del">-    orders.status,</span><span class="del">-    orders.order_total_usd,</span><span class="del">-    coalesce(payments.amount_paid_usd, 0) as net_revenue_usd</span><span class="add">+    orders.*,</span><span class="add">+    coalesce(payments.amount_paid_usd, 0) as revenue_usd</span><span class="ctx"> from orders</span><span class="ctx"> left join payments using (order_id)</span><span class="ctx"> </span><span class="ctx"> # schema.yml</span><span class="del">-      - name: net_revenue_usd     # read by Looker: exec_revenue_dashboard</span><span class="add">+      - name: revenue_usd</span></pre>
+    </details>
+  </section>
 
   <h2 id="pricing">Simple, Self-Serve Pricing (No Sales Calls, No Hosted Warehouse Data)</h2>
   <div class="grid">
@@ -91,5 +210,219 @@
 
   <div class="foot">Built by Novumbra / Jason Coppola · <a href="https://github.com/funkydrummer/diffwarden-dbt" style="color:var(--accent)">MIT Source on GitHub</a> · Stripe self-serve checkout · Async GitHub &amp; email support · Zero warehouse credentials or customer data uploaded.</div>
 </div>
+<!-- Generated by examples/jaffle_shop_bq/build_docs_demo.py from real diffwarden.py runs. Do not hand-edit. -->
+<!-- DW_SIM_DATA:BEGIN -->
+<script type="application/json" id="dw-sim-data">
+{
+ "on_demand|daily|warn": {
+  "cmd": "python3 diffwarden.py --prod-manifest examples/jaffle_shop_bq/before_manifest.json --pr-manifest examples/jaffle_shop_bq/after_manifest.json --dryrun-fixture examples/jaffle_shop_bq/dryrun_fixture.json --max-monthly-delta-usd 500",
+  "exit_code": 0,
+  "markdown": "## DiffWarden for dbt — Pre-Merge Guardrail: **WARN (threshold exceeded)**\n\n**Projected Monthly Delta (On-Demand):** `+$334.83/mo` (`1.79 TB`/run @ `$6.25/TiB`) | **Changed Models:** `1` | **Impacted BI Exposures:** `1`\n\n### Guardrail Findings\n- **ALERT:** Model `fct_orders` drops columns ['net_revenue_usd'] upstream of 1 BI exposure(s)\n\n### Modified Model Scan & Schema Impact\n| Model | Materialization | Cadence | Prod Scan | PR Scan | Delta | Flags |\n|---|---|---|---:|---:|---:|---|\n| `fct_orders` | table | `daily` (30/mo) | 16.70 GB | 1.80 TB | **+$334.83/mo** | SCAN SPIKE: 110.5x bytes scanned vs prod; PARTITION FILTER REMOVED: prod SQL prunes on `order_date` but PR SQL does not (full-partition scan); SELECT * INTRODUCED: 2 new wildcard projection(s) (BigQuery bills every column read); BREAKING COLUMN DROP (net_revenue_usd) impacting 1 BI exposure(s) |\n\n### Downstream BI Exposures in Blast Radius\n| Exposure | Type | Owner |\n|---|---|---|\n| **exec_revenue_dashboard** | `dashboard` | Finance Analytics |\n\n_Assumptions: pricing=`on_demand`, mode=warn-only default (exit 0), explicit `meta.diffwarden.cadence` required for monthly projections. Runs locally inside your CI runner (zero warehouse data uploaded)._",
+  "summary": {
+   "gate_passed": false,
+   "block_reasons": 1,
+   "total_delta_bytes": 1963444548813,
+   "total_delta_human": "1.79 TB",
+   "total_per_run_delta_usd": 11.1609,
+   "total_monthly_delta_usd": 334.83
+  }
+ },
+ "on_demand|daily|block": {
+  "cmd": "python3 diffwarden.py --prod-manifest examples/jaffle_shop_bq/before_manifest.json --pr-manifest examples/jaffle_shop_bq/after_manifest.json --dryrun-fixture examples/jaffle_shop_bq/dryrun_fixture.json --max-monthly-delta-usd 500 --fail-on-breach",
+  "exit_code": 2,
+  "markdown": "## DiffWarden for dbt — Pre-Merge Guardrail: **BLOCKED**\n\n**Projected Monthly Delta (On-Demand):** `+$334.83/mo` (`1.79 TB`/run @ `$6.25/TiB`) | **Changed Models:** `1` | **Impacted BI Exposures:** `1`\n\n### Guardrail Findings\n- **ALERT:** Model `fct_orders` drops columns ['net_revenue_usd'] upstream of 1 BI exposure(s)\n\n### Modified Model Scan & Schema Impact\n| Model | Materialization | Cadence | Prod Scan | PR Scan | Delta | Flags |\n|---|---|---|---:|---:|---:|---|\n| `fct_orders` | table | `daily` (30/mo) | 16.70 GB | 1.80 TB | **+$334.83/mo** | SCAN SPIKE: 110.5x bytes scanned vs prod; PARTITION FILTER REMOVED: prod SQL prunes on `order_date` but PR SQL does not (full-partition scan); SELECT * INTRODUCED: 2 new wildcard projection(s) (BigQuery bills every column read); BREAKING COLUMN DROP (net_revenue_usd) impacting 1 BI exposure(s) |\n\n### Downstream BI Exposures in Blast Radius\n| Exposure | Type | Owner |\n|---|---|---|\n| **exec_revenue_dashboard** | `dashboard` | Finance Analytics |\n\n_Assumptions: pricing=`on_demand`, mode=merge-blocking (`--fail-on-breach`), explicit `meta.diffwarden.cadence` required for monthly projections. Runs locally inside your CI runner (zero warehouse data uploaded)._",
+  "summary": {
+   "gate_passed": false,
+   "block_reasons": 1,
+   "total_delta_bytes": 1963444548813,
+   "total_delta_human": "1.79 TB",
+   "total_per_run_delta_usd": 11.1609,
+   "total_monthly_delta_usd": 334.83
+  }
+ },
+ "on_demand|hourly|warn": {
+  "cmd": "python3 diffwarden.py --prod-manifest examples/jaffle_shop_bq/before_manifest.json --pr-manifest examples/jaffle_shop_bq/after_manifest.json --dryrun-fixture examples/jaffle_shop_bq/dryrun_fixture.json --max-monthly-delta-usd 500 --schedules examples/jaffle_shop_bq/schedules_hourly.json",
+  "exit_code": 0,
+  "markdown": "## DiffWarden for dbt — Pre-Merge Guardrail: **WARN (threshold exceeded)**\n\n**Projected Monthly Delta (On-Demand):** `+$8,035.85/mo` (`1.79 TB`/run @ `$6.25/TiB`) | **Changed Models:** `1` | **Impacted BI Exposures:** `1`\n\n### Guardrail Findings\n- **ALERT:** Projected monthly cost delta (+$8,035.85/mo) exceeds threshold ($500.00/mo)\n- **ALERT:** Model `fct_orders` drops columns ['net_revenue_usd'] upstream of 1 BI exposure(s)\n\n### Modified Model Scan & Schema Impact\n| Model | Materialization | Cadence | Prod Scan | PR Scan | Delta | Flags |\n|---|---|---|---:|---:|---:|---|\n| `fct_orders` | table | `hourly` (720/mo) | 16.70 GB | 1.80 TB | **+$8,035.85/mo** | SCAN SPIKE: 110.5x bytes scanned vs prod; PARTITION FILTER REMOVED: prod SQL prunes on `order_date` but PR SQL does not (full-partition scan); SELECT * INTRODUCED: 2 new wildcard projection(s) (BigQuery bills every column read); BREAKING COLUMN DROP (net_revenue_usd) impacting 1 BI exposure(s) |\n\n### Downstream BI Exposures in Blast Radius\n| Exposure | Type | Owner |\n|---|---|---|\n| **exec_revenue_dashboard** | `dashboard` | Finance Analytics |\n\n_Assumptions: pricing=`on_demand`, mode=warn-only default (exit 0), explicit `meta.diffwarden.cadence` required for monthly projections. Runs locally inside your CI runner (zero warehouse data uploaded)._",
+  "summary": {
+   "gate_passed": false,
+   "block_reasons": 2,
+   "total_delta_bytes": 1963444548813,
+   "total_delta_human": "1.79 TB",
+   "total_per_run_delta_usd": 11.1609,
+   "total_monthly_delta_usd": 8035.85
+  }
+ },
+ "on_demand|hourly|block": {
+  "cmd": "python3 diffwarden.py --prod-manifest examples/jaffle_shop_bq/before_manifest.json --pr-manifest examples/jaffle_shop_bq/after_manifest.json --dryrun-fixture examples/jaffle_shop_bq/dryrun_fixture.json --max-monthly-delta-usd 500 --schedules examples/jaffle_shop_bq/schedules_hourly.json --fail-on-breach",
+  "exit_code": 2,
+  "markdown": "## DiffWarden for dbt — Pre-Merge Guardrail: **BLOCKED**\n\n**Projected Monthly Delta (On-Demand):** `+$8,035.85/mo` (`1.79 TB`/run @ `$6.25/TiB`) | **Changed Models:** `1` | **Impacted BI Exposures:** `1`\n\n### Guardrail Findings\n- **ALERT:** Projected monthly cost delta (+$8,035.85/mo) exceeds threshold ($500.00/mo)\n- **ALERT:** Model `fct_orders` drops columns ['net_revenue_usd'] upstream of 1 BI exposure(s)\n\n### Modified Model Scan & Schema Impact\n| Model | Materialization | Cadence | Prod Scan | PR Scan | Delta | Flags |\n|---|---|---|---:|---:|---:|---|\n| `fct_orders` | table | `hourly` (720/mo) | 16.70 GB | 1.80 TB | **+$8,035.85/mo** | SCAN SPIKE: 110.5x bytes scanned vs prod; PARTITION FILTER REMOVED: prod SQL prunes on `order_date` but PR SQL does not (full-partition scan); SELECT * INTRODUCED: 2 new wildcard projection(s) (BigQuery bills every column read); BREAKING COLUMN DROP (net_revenue_usd) impacting 1 BI exposure(s) |\n\n### Downstream BI Exposures in Blast Radius\n| Exposure | Type | Owner |\n|---|---|---|\n| **exec_revenue_dashboard** | `dashboard` | Finance Analytics |\n\n_Assumptions: pricing=`on_demand`, mode=merge-blocking (`--fail-on-breach`), explicit `meta.diffwarden.cadence` required for monthly projections. Runs locally inside your CI runner (zero warehouse data uploaded)._",
+  "summary": {
+   "gate_passed": false,
+   "block_reasons": 2,
+   "total_delta_bytes": 1963444548813,
+   "total_delta_human": "1.79 TB",
+   "total_per_run_delta_usd": 11.1609,
+   "total_monthly_delta_usd": 8035.85
+  }
+ },
+ "editions|daily|warn": {
+  "cmd": "python3 diffwarden.py --prod-manifest examples/jaffle_shop_bq/before_manifest.json --pr-manifest examples/jaffle_shop_bq/after_manifest.json --dryrun-fixture examples/jaffle_shop_bq/dryrun_fixture.json --pricing-model editions --max-per-run-delta-gb 100",
+  "exit_code": 0,
+  "markdown": "## DiffWarden for dbt — Pre-Merge Guardrail: **WARN (threshold exceeded)**\n\n**Per-Run Scan Delta (BigQuery Editions):** `1.79 TB` *(slot/Editions mode — USD omitted)* | **Changed Models:** `1` | **Impacted BI Exposures:** `1`\n\n### Guardrail Findings\n- **ALERT:** Per-run scan delta (+1.79 TB) exceeds threshold (100 GB)\n- **ALERT:** Model `fct_orders` drops columns ['net_revenue_usd'] upstream of 1 BI exposure(s)\n\n### Modified Model Scan & Schema Impact\n| Model | Materialization | Cadence | Prod Scan | PR Scan | Delta | Flags |\n|---|---|---|---:|---:|---:|---|\n| `fct_orders` | table | `daily` (30/mo) | 16.70 GB | 1.80 TB | **1.79 TB/run** | SCAN SPIKE: 110.5x bytes scanned vs prod; PARTITION FILTER REMOVED: prod SQL prunes on `order_date` but PR SQL does not (full-partition scan); SELECT * INTRODUCED: 2 new wildcard projection(s) (BigQuery bills every column read); BREAKING COLUMN DROP (net_revenue_usd) impacting 1 BI exposure(s); Editions/slot pricing: reporting bytes delta only (no fabricated on-demand USD) |\n\n### Downstream BI Exposures in Blast Radius\n| Exposure | Type | Owner |\n|---|---|---|\n| **exec_revenue_dashboard** | `dashboard` | Finance Analytics |\n\n_Assumptions: pricing=`editions`, mode=warn-only default (exit 0), explicit `meta.diffwarden.cadence` required for monthly projections. Runs locally inside your CI runner (zero warehouse data uploaded)._",
+  "summary": {
+   "gate_passed": false,
+   "block_reasons": 2,
+   "total_delta_bytes": 1963444548813,
+   "total_delta_human": "1.79 TB",
+   "total_per_run_delta_usd": null,
+   "total_monthly_delta_usd": null
+  }
+ },
+ "editions|daily|block": {
+  "cmd": "python3 diffwarden.py --prod-manifest examples/jaffle_shop_bq/before_manifest.json --pr-manifest examples/jaffle_shop_bq/after_manifest.json --dryrun-fixture examples/jaffle_shop_bq/dryrun_fixture.json --pricing-model editions --max-per-run-delta-gb 100 --fail-on-breach",
+  "exit_code": 2,
+  "markdown": "## DiffWarden for dbt — Pre-Merge Guardrail: **BLOCKED**\n\n**Per-Run Scan Delta (BigQuery Editions):** `1.79 TB` *(slot/Editions mode — USD omitted)* | **Changed Models:** `1` | **Impacted BI Exposures:** `1`\n\n### Guardrail Findings\n- **ALERT:** Per-run scan delta (+1.79 TB) exceeds threshold (100 GB)\n- **ALERT:** Model `fct_orders` drops columns ['net_revenue_usd'] upstream of 1 BI exposure(s)\n\n### Modified Model Scan & Schema Impact\n| Model | Materialization | Cadence | Prod Scan | PR Scan | Delta | Flags |\n|---|---|---|---:|---:|---:|---|\n| `fct_orders` | table | `daily` (30/mo) | 16.70 GB | 1.80 TB | **1.79 TB/run** | SCAN SPIKE: 110.5x bytes scanned vs prod; PARTITION FILTER REMOVED: prod SQL prunes on `order_date` but PR SQL does not (full-partition scan); SELECT * INTRODUCED: 2 new wildcard projection(s) (BigQuery bills every column read); BREAKING COLUMN DROP (net_revenue_usd) impacting 1 BI exposure(s); Editions/slot pricing: reporting bytes delta only (no fabricated on-demand USD) |\n\n### Downstream BI Exposures in Blast Radius\n| Exposure | Type | Owner |\n|---|---|---|\n| **exec_revenue_dashboard** | `dashboard` | Finance Analytics |\n\n_Assumptions: pricing=`editions`, mode=merge-blocking (`--fail-on-breach`), explicit `meta.diffwarden.cadence` required for monthly projections. Runs locally inside your CI runner (zero warehouse data uploaded)._",
+  "summary": {
+   "gate_passed": false,
+   "block_reasons": 2,
+   "total_delta_bytes": 1963444548813,
+   "total_delta_human": "1.79 TB",
+   "total_per_run_delta_usd": null,
+   "total_monthly_delta_usd": null
+  }
+ },
+ "editions|hourly|warn": {
+  "cmd": "python3 diffwarden.py --prod-manifest examples/jaffle_shop_bq/before_manifest.json --pr-manifest examples/jaffle_shop_bq/after_manifest.json --dryrun-fixture examples/jaffle_shop_bq/dryrun_fixture.json --pricing-model editions --max-per-run-delta-gb 100 --schedules examples/jaffle_shop_bq/schedules_hourly.json",
+  "exit_code": 0,
+  "markdown": "## DiffWarden for dbt — Pre-Merge Guardrail: **WARN (threshold exceeded)**\n\n**Per-Run Scan Delta (BigQuery Editions):** `1.79 TB` *(slot/Editions mode — USD omitted)* | **Changed Models:** `1` | **Impacted BI Exposures:** `1`\n\n### Guardrail Findings\n- **ALERT:** Per-run scan delta (+1.79 TB) exceeds threshold (100 GB)\n- **ALERT:** Model `fct_orders` drops columns ['net_revenue_usd'] upstream of 1 BI exposure(s)\n\n### Modified Model Scan & Schema Impact\n| Model | Materialization | Cadence | Prod Scan | PR Scan | Delta | Flags |\n|---|---|---|---:|---:|---:|---|\n| `fct_orders` | table | `hourly` (720/mo) | 16.70 GB | 1.80 TB | **1.79 TB/run** | SCAN SPIKE: 110.5x bytes scanned vs prod; PARTITION FILTER REMOVED: prod SQL prunes on `order_date` but PR SQL does not (full-partition scan); SELECT * INTRODUCED: 2 new wildcard projection(s) (BigQuery bills every column read); BREAKING COLUMN DROP (net_revenue_usd) impacting 1 BI exposure(s); Editions/slot pricing: reporting bytes delta only (no fabricated on-demand USD) |\n\n### Downstream BI Exposures in Blast Radius\n| Exposure | Type | Owner |\n|---|---|---|\n| **exec_revenue_dashboard** | `dashboard` | Finance Analytics |\n\n_Assumptions: pricing=`editions`, mode=warn-only default (exit 0), explicit `meta.diffwarden.cadence` required for monthly projections. Runs locally inside your CI runner (zero warehouse data uploaded)._",
+  "summary": {
+   "gate_passed": false,
+   "block_reasons": 2,
+   "total_delta_bytes": 1963444548813,
+   "total_delta_human": "1.79 TB",
+   "total_per_run_delta_usd": null,
+   "total_monthly_delta_usd": null
+  }
+ },
+ "editions|hourly|block": {
+  "cmd": "python3 diffwarden.py --prod-manifest examples/jaffle_shop_bq/before_manifest.json --pr-manifest examples/jaffle_shop_bq/after_manifest.json --dryrun-fixture examples/jaffle_shop_bq/dryrun_fixture.json --pricing-model editions --max-per-run-delta-gb 100 --schedules examples/jaffle_shop_bq/schedules_hourly.json --fail-on-breach",
+  "exit_code": 2,
+  "markdown": "## DiffWarden for dbt — Pre-Merge Guardrail: **BLOCKED**\n\n**Per-Run Scan Delta (BigQuery Editions):** `1.79 TB` *(slot/Editions mode — USD omitted)* | **Changed Models:** `1` | **Impacted BI Exposures:** `1`\n\n### Guardrail Findings\n- **ALERT:** Per-run scan delta (+1.79 TB) exceeds threshold (100 GB)\n- **ALERT:** Model `fct_orders` drops columns ['net_revenue_usd'] upstream of 1 BI exposure(s)\n\n### Modified Model Scan & Schema Impact\n| Model | Materialization | Cadence | Prod Scan | PR Scan | Delta | Flags |\n|---|---|---|---:|---:|---:|---|\n| `fct_orders` | table | `hourly` (720/mo) | 16.70 GB | 1.80 TB | **1.79 TB/run** | SCAN SPIKE: 110.5x bytes scanned vs prod; PARTITION FILTER REMOVED: prod SQL prunes on `order_date` but PR SQL does not (full-partition scan); SELECT * INTRODUCED: 2 new wildcard projection(s) (BigQuery bills every column read); BREAKING COLUMN DROP (net_revenue_usd) impacting 1 BI exposure(s); Editions/slot pricing: reporting bytes delta only (no fabricated on-demand USD) |\n\n### Downstream BI Exposures in Blast Radius\n| Exposure | Type | Owner |\n|---|---|---|\n| **exec_revenue_dashboard** | `dashboard` | Finance Analytics |\n\n_Assumptions: pricing=`editions`, mode=merge-blocking (`--fail-on-breach`), explicit `meta.diffwarden.cadence` required for monthly projections. Runs locally inside your CI runner (zero warehouse data uploaded)._",
+  "summary": {
+   "gate_passed": false,
+   "block_reasons": 2,
+   "total_delta_bytes": 1963444548813,
+   "total_delta_human": "1.79 TB",
+   "total_per_run_delta_usd": null,
+   "total_monthly_delta_usd": null
+  }
+ }
+}
+</script>
+<!-- DW_SIM_DATA:END -->
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById("dw-sim-data").textContent);
+  var state = { pricing: "on_demand", cadence: "daily", mode: "warn" };
+  var $ = function (id) { return document.getElementById(id); };
+
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function inline(s) {
+    // GitHub-flavored subset used by DiffWarden: `code`, **bold**, *italic*
+    return s.split("`").map(function (seg, i) {
+      if (i % 2) return "<code>" + esc(seg) + "</code>";
+      return esc(seg).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|\s)\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
+    }).join("");
+  }
+  function cells(row) { return row.replace(/^\|/, "").replace(/\|$/, "").split("|"); }
+  function renderMarkdown(md) {
+    var lines = md.split("\n"), out = [], i = 0;
+    while (i < lines.length) {
+      var ln = lines[i];
+      if (/^### /.test(ln)) { out.push("<h3>" + inline(ln.slice(4)) + "</h3>"); i++; }
+      else if (/^## /.test(ln)) { out.push("<h2>" + inline(ln.slice(3)) + "</h2>"); i++; }
+      else if (/^\|/.test(ln)) {
+        var head = cells(ln), aligns = cells(lines[i + 1] || "").map(function (c) { return /:$/.test(c.trim()) ? ' class="r"' : ""; });
+        var html = "<table><thead><tr>" + head.map(function (c, j) { return "<th" + (aligns[j] || "") + ">" + inline(c.trim()) + "</th>"; }).join("") + "</tr></thead><tbody>";
+        i += 2;
+        while (i < lines.length && /^\|/.test(lines[i])) {
+          html += "<tr>" + cells(lines[i]).map(function (c, j) { return "<td" + (aligns[j] || "") + ">" + inline(c.trim()) + "</td>"; }).join("") + "</tr>";
+          i++;
+        }
+        out.push(html + "</tbody></table>");
+      }
+      else if (/^- /.test(ln)) {
+        var items = [];
+        while (i < lines.length && /^- /.test(lines[i])) { items.push("<li>" + inline(lines[i].slice(2)) + "</li>"); i++; }
+        out.push("<ul>" + items.join("") + "</ul>");
+      }
+      else if (/^_.*_$/.test(ln)) { out.push("<p><em>" + inline(ln.slice(1, -1)) + "</em></p>"); i++; }
+      else if (ln.trim()) { out.push("<p>" + inline(ln) + "</p>"); i++; }
+      else i++;
+    }
+    return out.join("");
+  }
+  function usd(n, d) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+
+  function render() {
+    var s = DATA[state.pricing + "|" + state.cadence + "|" + state.mode], sum = s.summary;
+    $("sim-cmd").textContent = s.cmd;
+    $("raw-md").textContent = s.markdown;
+    $("gh-body").innerHTML = renderMarkdown(s.markdown);
+    $("kpi-bytes").textContent = "+" + sum.total_delta_human;
+    $("kpi-alerts").textContent = String(sum.block_reasons);
+    var isEd = state.pricing === "editions";
+    $("kpi-cost-k").textContent = isEd ? "USD in PR comment" : "Projected monthly delta";
+    $("kpi-cost").textContent = isEd ? "none (bytes only)" : "+" + usd(sum.total_monthly_delta_usd, 2) + "/mo";
+    $("kpi-cost").className = "v " + (isEd ? "green" : "red");
+    $("kpi-cost-n").textContent = isEd ? "Editions = slot-hours, never fabricated" : "+" + usd(sum.total_per_run_delta_usd, 2) + "/run × " + (state.cadence === "hourly" ? "720" : "30") + " runs @ $6.25/TiB";
+    var blocked = s.exit_code !== 0;
+    $("kpi-exit").textContent = blocked ? "BLOCKED · exit 2" : (sum.gate_passed ? "PASS · exit 0" : "WARN · exit 0");
+    $("kpi-exit").className = "v " + (blocked ? "red" : "amber");
+    $("kpi-exit-n").textContent = blocked ? "Merge gated until fixed or overridden" : "Comment posted, merge not blocked";
+    $("check-dot").className = "dot " + (blocked ? "bad" : "ok");
+    $("check-dot").textContent = blocked ? "✕" : "✓";
+    $("check-text").innerHTML = "<b style='color:#e6edf3'>DiffWarden / guardrail</b> — " + (blocked ? "Failing — exit 2 (<code>--fail-on-breach</code>)" : "Successful — warn-only, exit 0");
+    $("editions-note").hidden = !isEd;
+    calcSlots();
+  }
+  function calcSlots() {
+    var s = DATA[state.pricing + "|" + state.cadence + "|" + state.mode].summary;
+    var a = parseFloat($("sh-per-tib").value), b = parseFloat($("usd-per-sh").value);
+    if (!(a >= 0) || !(b >= 0) || $("sh-per-tib").value === "" || $("usd-per-sh").value === "") { $("sh-out").textContent = "→ enter both values"; return; }
+    var tib = s.total_delta_bytes / Math.pow(1024, 4), perRun = tib * a * b, runs = state.cadence === "hourly" ? 720 : 30;
+    $("sh-out").textContent = "→ ≈ " + usd(perRun, 2) + "/run · ≈ " + usd(perRun * runs, 2) + "/mo at " + state.cadence + " (your assumptions)";
+  }
+
+  document.querySelectorAll(".seg").forEach(function (g) {
+    g.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      state[g.dataset.key] = b.dataset.val;
+      g.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      render();
+    });
+  });
+  function showTab(raw) {
+    $("tab-rendered").setAttribute("aria-selected", String(!raw)); $("tab-raw").setAttribute("aria-selected", String(raw));
+    $("gh-card").style.display = raw ? "none" : ""; $("raw-md").style.display = raw ? "block" : "none";
+  }
+  $("tab-rendered").addEventListener("click", function () { showTab(false); });
+  $("tab-raw").addEventListener("click", function () { showTab(true); });
+  function copy(btn, text) {
+    var done = function () { var t = btn.textContent; btn.textContent = "Copied ✓"; setTimeout(function () { btn.textContent = t; }, 1200); };
+    var fallback = function () {
+      var ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) {} document.body.removeChild(ta);
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+  }
+  $("copy-cmd").addEventListener("click", function () { copy(this, $("sim-cmd").textContent); });
+  $("copy-md").addEventListener("click", function () { copy(this, $("raw-md").textContent); });
+  $("sh-per-tib").addEventListener("input", calcSlots);
+  $("usd-per-sh").addEventListener("input", calcSlots);
+  render();
+})();
+</script>
 </body>
 </html>
